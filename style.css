@@ -1,0 +1,141 @@
+/* ============================
+   Variables & base
+   ============================ */
+:root{
+  --ff-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --ff-title:"Playfair Display", Georgia, "Times New Roman", serif;
+
+  --bg: #ffffff;
+  --text: #212121;
+  --muted:#5a5a5a;
+  --primary:#0f7cff;        /* couleur du gradient des liens */
+  --primary-dark:#0a56b3;
+
+  --container-w: 840px;     /* largeur “Medium-like” */
+  --fs-base: 18px;
+  --lh-base: 1.8;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+/* ============================
+   Banner
+   ============================ */
+.banner{
+  /* TODO: mets le chemin de ton image Unsplash ici */
+  /* ex: url("images/kitten.jpg") */
+  --banner-img: url("images/pparticle.jpg");
+
+  position: relative;
+  min-height: 48vh;                /* hauteur généreuse */
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient( to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.45) ),
+    var(--banner-img) center / cover no-repeat fixed;
+  color:#fff;
+}
+
+.banner__inner{
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.banner__title{
+  margin:0 0 8px 0;
+  font-family: var(--ff-title);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height:1.15;
+}
+
+.banner__subtitle{
+  margin:0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: #f1f1f1;
+}
+
+/* ============================
+   Container & Article
+   ============================ */
+.container{
+  width: var(--container-w);      /* spec: width puis on rend responsive via MQ */
+  margin: 50px auto;
+  padding: 0 24px;
+}
+
+.article h2, .article h3{
+  font-family: var(--ff-title);
+  line-height:1.25;
+  margin: 1.6em 0 0.6em;
+}
+
+.article h2{ font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.article h3{ font-size: clamp(1.25rem, 1.8vw, 1.4rem); color: var(--muted); }
+
+.article p{
+  margin: 0 0 1.1em 0;
+}
+
+/* ============================
+   Liens façon Medium
+   ============================ */
+/* Idée : le lien a un background-gradient fin sous le texte,
+   qui s’assombrit au hover */
+a{
+  color: inherit; /* Medium garde souvent la couleur du texte */
+  text-decoration: none;
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--primary) 30%, transparent) 60%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  /* transition douce (respecte reduced-motion) */
+}
+@media (prefers-reduced-motion: no-preference){
+  a{ transition: background-image .18s ease, color .18s ease; }
+}
+a:hover{
+  background-image: linear-gradient(transparent 55%, color-mix(in srgb, var(--primary-dark) 65%, transparent) 55%);
+}
+
+/* ============================
+   Responsive container (bonnes pratiques)
+   Breakpoints : 1200, 992, 768, 576
+   ============================ */
+@media (max-width: 1200px){
+  .container{ width: 960px; }
+}
+@media (max-width: 992px){
+  .container{ width: 700px; }
+}
+@media (max-width: 768px){
+  .container{ width: 560px; }
+  .banner{ min-height: 40vh; }
+}
+@media (max-width: 576px){
+  .container{ width: 100%; }    /* plein écran mais gardé par padding */
+  .banner__inner{ padding: 48px 20px; }
+  .banner__title{ font-size: clamp(1.8rem, 6vw, 2.4rem); }
+  .banner__subtitle{ font-size: 1rem; }
+}
+
+/* Fallback si color-mix() non supporté (optionnel) */
+@supports not (color: color-mix(in srgb, #000 50%, #fff 50%)){
+  a{
+    background-image: linear-gradient(transparent 60%, rgba(15,124,255,0.22) 60%);
+  }
+  a:hover{
+    background-image: linear-gradient(transparent 55%, rgba(10,86,179,0.35) 55%);
+  }
+}
